@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>InvoiceIQ AI — Intelligent Invoice Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+<div class="shell">
+  <aside class="rail">
+    <div class="brand"><div class="brand-mark">IQ</div><div><strong>Invoice<span>IQ</span></strong><small>INTELLIGENCE SUITE</small></div></div>
+    <div class="rail-label">WORKSPACE</div>
+    <a class="nav active"><span>◫</span> Overview</a>
+    <a class="nav"><span>▤</span> Invoice analysis</a>
+    <a class="nav"><span>⌁</span> Validation</a>
+    <div class="rail-bottom"><div class="secure-dot"></div><div><b>Private workspace</b><small>API key stays on server</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topbar"><div><div class="eyebrow">DOCUMENT INTELLIGENCE / FINANCE</div><h1>Invoice workspace</h1></div><div class="top-right"><span class="live"><i></i> AI engine ready</span><div class="avatar">IQ</div></div></header>
+    <section class="welcome"><div><div class="eyebrow light">SMARTER FINANCE OPERATIONS</div><h2>Understand every invoice.<br><em>Verify every number.</em></h2><p>Extract key details with AI, then run reliable accounting checks before review.</p></div><div class="orb-wrap"><div class="orb"><div class="orb-core">IQ</div><span class="orbit o1"></span><span class="orbit o2"></span><span class="orbit o3"></span></div></div></section>
+    <section class="metrics">
+      <article class="metric"><div class="metric-icon">✧</div><div class="metric-label">AI DOCUMENT READER</div><strong>Vision enabled</strong><small>Reads PDF & image invoices</small></article>
+      <article class="metric"><div class="metric-icon mint">✓</div><div class="metric-label">ACCOUNTING CHECK</div><strong>Rule-based</strong><small>Subtotal + tax validation</small></article>
+      <article class="metric"><div class="metric-icon violet">⌁</div><div class="metric-label">REVIEW WORKFLOW</div><strong>Human verified</strong><small>Review before posting</small></article>
+    </section>
+    <section class="workspace">
+      <div class="panel upload-panel">
+        <div class="section-head"><div><div class="eyebrow">START ANALYSIS</div><h3>Upload an invoice</h3><p>Let InvoiceIQ read the document and prepare it for review.</p></div><div class="step">01 <span>/ 02</span></div></div>
+        <label class="dropzone" id="dropzone" for="fileInput"><input id="fileInput" type="file" accept=".pdf,.png,.jpg,.jpeg,.webp">
+          <div class="upload-symbol"><span>↑</span></div><b>Drop your invoice here</b><span class="muted">or <u>browse files</u></span><small>PDF, PNG, JPG or WEBP · Max 12 MB</small>
+        </label>
+        <div class="file-row" id="fileRow" hidden><div class="file-icon">PDF</div><div class="file-info"><b id="fileName">invoice.pdf</b><small id="fileSize">Ready to analyze</small></div><button class="remove" id="removeFile" type="button">×</button></div>
+        <button class="primary" id="analyzeBtn" disabled><span>✧</span> Analyze invoice <b>→</b></button>
+        <div class="privacy"><span>♢</span> Your API key is never exposed in the browser. Review sensitive documents carefully.</div>
+      </div>
+      <div class="panel guide-panel"><div class="eyebrow">HOW IT WORKS</div><h3>From document to decision.</h3>
+        <div class="process"><div class="process-icon">▧</div><div><b>01 · Document reading</b><p>AI reads supplier details, dates, totals and line items.</p></div></div>
+        <div class="process"><div class="process-icon mint">∑</div><div><b>02 · Accounting validation</b><p>Python checks the arithmetic independently of the AI.</p></div></div>
+        <div class="process"><div class="process-icon violet">◎</div><div><b>03 · Human review</b><p>Inspect extracted values before using them in your books.</p></div></div>
+        <div class="note"><b>Built for clarity</b><span>AI extraction is an assistant, not a substitute for accounting review.</span></div>
+      </div>
+    </section>
+    <section class="results panel" id="results" hidden>
+      <div class="section-head"><div><div class="eyebrow">ANALYSIS REPORT</div><h3>Invoice intelligence</h3><p id="resultSubtitle">Extracted information and accounting checks.</p></div><span class="status" id="statusBadge">REVIEW</span></div>
+      <div class="result-grid">
+        <div class="result-card"><small>SUPPLIER</small><b id="supplier">—</b></div><div class="result-card"><small>INVOICE NUMBER</small><b id="invoiceNo">—</b></div>
+        <div class="result-card"><small>INVOICE DATE</small><b id="invoiceDate">—</b></div><div class="result-card"><small>DUE DATE</small><b id="dueDate">—</b></div>
+        <div class="result-card"><small>SUBTOTAL</small><b id="subtotal">—</b></div><div class="result-card"><small>TAX</small><b id="tax">—</b></div>
+        <div class="result-card total"><small>INVOICE TOTAL</small><b id="total">—</b></div><div class="result-card"><small>CURRENCY</small><b id="currency">—</b></div>
+      </div>
+      <div class="validation" id="validation"><div class="validation-mark">✓</div><div><b id="validationTitle">Calculation verified</b><p id="validationText"></p></div></div>
+      <div class="table-wrap"><div class="table-title">LINE ITEMS</div><table><thead><tr><th>Description</th><th>Qty</th><th>Unit price</th><th>Amount</th></tr></thead><tbody id="itemsBody"><tr><td colspan="4">No line items detected.</td></tr></tbody></table></div>
+      <div class="result-foot"><span id="modelUsed"></span><button class="secondary" id="newAnalysis">＋ New analysis</button></div>
+    </section>
+    <footer><span>INVOICEIQ AI <b>·</b> DOCUMENT INTELLIGENCE</span><span>Designed for careful financial review</span></footer>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
